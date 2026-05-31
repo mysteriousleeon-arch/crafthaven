@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftHaven SMP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --obsidian:#0a0a0f;
+  --deep:#0f1018;
+  --surface:#141620;
+  --card:#1a1d2e;
+  --card2:#1f2235;
+  --border:#2a2f4a;
+  --amber:#f59e0b;
+  --amber2:#fbbf24;
+  --amber3:#fde68a;
+  --green:#22c55e;
+  --green2:#16a34a;
+  --emerald:#10b981;
+  --red:#ef4444;
+  --blue:#3b82f6;
+  --purple:#8b5cf6;
+  --text:#e8e4d9;
+  --muted:#9ca3af;
+  --faint:#4b5563;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--obsidian);
+  color:var(--text);
+  font-family:'Crimson Pro',Georgia,serif;
+  font-size:18px;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ─── PIXEL STAR BG ─── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(245,158,11,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 25%, rgba(245,158,11,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.1) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 40%, rgba(245,158,11,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.12) 0%, transparent 100%),
+    radial-gradient(2px 2px at 60% 55%, rgba(245,158,11,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 45%, rgba(245,158,11,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 60%, rgba(255,255,255,0.08) 0%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ─── GRID OVERLAY ─── */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:1000;
+  background:rgba(10,10,15,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 2rem;
+  height:64px;
+}
+.nav-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.1rem;
+  color:var(--amber);
+  text-shadow:0 0 20px rgba(245,158,11,0.5);
+  letter-spacing:2px;
+}
+.nav-logo span{color:var(--text);}
+.nav-links{display:flex;gap:0.5rem;align-items:center;}
+.nav-btn{
+  background:none;
+  border:1px solid var(--border);
+  color:var(--muted);
+  padding:6px 16px;
+  border-radius:4px;
+  font-family:'Cinzel',serif;
+  font-size:0.72rem;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-transform:uppercase;
+}
+.nav-btn:hover{border-color:var(--amber);color:var(--amber);background:rgba(245,158,11,0.08);}
+.nav-btn.active{border-color:var(--amber);color:var(--amber);background:rgba(245,158,11,0.12);}
+.nav-btn.login-btn{border-color:var(--emerald);color:var(--emerald);}
+.nav-btn.login-btn:hover{background:rgba(16,185,129,0.12);}
+
+/* ─── PAGES ─── */
+.page{display:none;min-height:100vh;padding-top:64px;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:80px 2rem 4rem;
+  position:relative;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(245,158,11,0.3);
+  background:rgba(245,158,11,0.07);
+  color:var(--amber2);
+  padding:6px 20px;
+  border-radius:2px;
+  font-family:'Cinzel',serif;
+  font-size:0.7rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:fadeInDown 0.6s ease;
+}
+.badge-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.5);}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+.hero-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:900;
+  line-height:1;
+  letter-spacing:4px;
+  margin-bottom:0.5rem;
+  animation:fadeInUp 0.7s 0.1s ease both;
+}
+.hero-title .craft{color:var(--amber);text-shadow:0 0 40px rgba(245,158,11,0.4);}
+.hero-title .haven{color:var(--text);}
+.hero-sub{
+  font-family:'Cinzel',serif;
+  font-size:0.85rem;
+  letter-spacing:6px;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  animation:fadeInUp 0.7s 0.2s ease both;
+}
+.hero-desc{
+  max-width:600px;
+  color:var(--muted);
+  font-size:1.05rem;
+  margin-bottom:3rem;
+  animation:fadeInUp 0.7s 0.3s ease both;
+}
+.hero-btns{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+  justify-content:center;
+  animation:fadeInUp 0.7s 0.4s ease both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#d97706,#f59e0b);
+  color:#0a0a0f;
+  border:none;
+  padding:14px 36px;
+  font-family:'Cinzel',serif;
+  font-size:0.8rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-radius:3px;
+  font-weight:700;
+  transition:all 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.btn-primary::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+  opacity:0;
+  transition:opacity 0.2s;
+}
+.btn-primary:hover::before{opacity:1;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,0.4);}
+.btn-secondary{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:14px 36px;
+  font-family:'Cinzel',serif;
+  font-size:0.8rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-radius:3px;
+  transition:all 0.2s;
+}
+.btn-secondary:hover{border-color:var(--amber);color:var(--amber);background:rgba(245,158,11,0.06);}
+
+/* stats bar */
+.stats-bar{
+  display:flex;
+  gap:4rem;
+  margin-top:4rem;
+  animation:fadeIn 1s 0.6s ease both;
+}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:2rem;
+  color:var(--amber);
+  display:block;
+}
+.stat-label{font-size:0.75rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-family:'Cinzel',serif;}
+
+/* divider */
+.divider{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  margin:1rem auto;
+  max-width:300px;
+  color:var(--faint);
+  font-size:0.7rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-family:'Cinzel',serif;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ─── SERVER PAGE ─── */
+#server-page{padding:80px 2rem 4rem;}
+.page-header{
+  text-align:center;
+  margin-bottom:3rem;
+}
+.page-header h2{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:var(--amber);
+  margin-bottom:0.5rem;
+}
+.page-header p{color:var(--muted);max-width:500px;margin:0 auto;}
+
+/* IP card */
+.ip-card{
+  max-width:700px;
+  margin:0 auto 3rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:2.5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.ip-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--amber),transparent);
+}
+.ip-label{
+  font-family:'Cinzel',serif;
+  font-size:0.7rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:1rem;
+}
+.ip-value{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.2rem,3vw,1.8rem);
+  color:var(--amber2);
+  letter-spacing:3px;
+  margin-bottom:1.5rem;
+  word-break:break-all;
+}
+.copy-btn{
+  background:rgba(245,158,11,0.1);
+  border:1px solid rgba(245,158,11,0.3);
+  color:var(--amber);
+  padding:10px 28px;
+  border-radius:4px;
+  font-family:'Cinzel',serif;
+  font-size:0.72rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.copy-btn:hover{background:rgba(245,158,11,0.2);border-color:var(--amber);}
+.copy-btn.copied{background:rgba(34,197,94,0.15);border-color:var(--green);color:var(--green);}
+
+/* version badges */
+.version-badges{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;}
+.vbadge{
+  border:1px solid var(--border);
+  padding:4px 14px;
+  border-radius:2px;
+  font-family:'Cinzel',serif;
+  font-size:0.65rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.vbadge.java{border-color:rgba(139,92,246,0.5);color:#a78bfa;}
+.vbadge.bedrock{border-color:rgba(59,130,246,0.5);color:#60a5fa;}
+
+/* rules hover */
+.rules-wrapper{max-width:700px;margin:0 auto;position:relative;}
+.rules-trigger{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:1.2rem 2rem;
+  border-radius:6px;
+  font-family:'Cinzel',serif;
+  font-size:0.85rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.rules-trigger:hover{border-color:var(--amber);background:rgba(245,158,11,0.05);}
+.rules-trigger .arrow{transition:transform 0.3s;color:var(--amber);}
+.rules-trigger.open .arrow{transform:rotate(180deg);}
+.rules-dropdown{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-top:none;
+  border-radius:0 0 6px 6px;
+  overflow:hidden;
+  max-height:0;
+  transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.rules-dropdown.open{max-height:600px;}
+.rules-list{padding:1.5rem 2rem;list-style:none;}
+.rules-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:1rem;
+  padding:0.9rem 0;
+  border-bottom:1px solid rgba(42,47,74,0.5);
+  font-size:0.95rem;
+  color:var(--muted);
+  transition:color 0.2s;
+}
+.rules-list li:last-child{border-bottom:none;}
+.rules-list li:hover{color:var(--text);}
+.rule-num{
+  min-width:28px;
+  height:28px;
+  background:rgba(245,158,11,0.1);
+  border:1px solid rgba(245,158,11,0.25);
+  border-radius:2px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cinzel',serif;
+  font-size:0.65rem;
+  color:var(--amber);
+  font-weight:600;
+}
+.rule-icon{font-size:1.1rem;min-width:24px;text-align:center;}
+
+/* ─── VOTING PAGE ─── */
+#voting-page{padding:80px 2rem 4rem;}
+.election-countdown{
+  max-width:700px;
+  margin:0 auto 2rem;
+  background:var(--card);
+  border:1px solid rgba(245,158,11,0.2);
+  border-radius:8px;
+  padding:1.5rem 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.countdown-label{
+  font-family:'Cinzel',serif;
+  font-size:0.72rem;
+  letter-spacing:2px;
+  color:var(--amber);
+  text-transform:uppercase;
+}
+.countdown-timer{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.6rem;
+  color:var(--text);
+}
+.countdown-sub{font-size:0.8rem;color:var(--muted);}
+
+.stand-btn{
+  background:linear-gradient(135deg,#059669,#10b981);
+  color:white;
+  border:none;
+  padding:12px 28px;
+  font-family:'Cinzel',serif;
+  font-size:0.75rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-radius:4px;
+  transition:all 0.2s;
+  font-weight:700;
+}
+.stand-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(16,185,129,0.35);}
+.stand-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* candidates grid */
+.candidates-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.5rem;
+  max-width:900px;
+  margin:0 auto;
+}
+.candidate-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.5rem;
+  transition:all 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.candidate-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--amber),transparent);
+  opacity:0;
+  transition:opacity 0.2s;
+}
+.candidate-card:hover{border-color:rgba(245,158,11,0.4);}
+.candidate-card:hover::before{opacity:1;}
+
+.cand-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
+.cand-avatar{
+  width:52px;height:52px;
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;
+  background:var(--card2);
+  border:1px solid var(--border);
+  font-family:monospace;
+  letter-spacing:-2px;
+  position:relative;
+}
+.cand-info h4{font-family:'Cinzel',serif;font-size:0.95rem;color:var(--text);letter-spacing:1px;}
+.cand-info p{font-size:0.8rem;color:var(--muted);}
+.vote-bar-wrap{margin:1rem 0;}
+.vote-bar-label{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);margin-bottom:4px;font-family:'Cinzel',serif;}
+.vote-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.vote-fill{height:100%;background:linear-gradient(90deg,var(--amber2),var(--amber));border-radius:2px;transition:width 0.8s ease;}
+.vote-btn{
+  width:100%;
+  background:rgba(245,158,11,0.08);
+  border:1px solid rgba(245,158,11,0.25);
+  color:var(--amber);
+  padding:9px;
+  border-radius:4px;
+  font-family:'Cinzel',serif;
+  font-size:0.7rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.vote-btn:hover{background:rgba(245,158,11,0.18);border-color:var(--amber);}
+.vote-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.voted-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 14px;
+  border-radius:3px;
+  font-family:'Cinzel',serif;
+  font-size:0.68rem;
+  letter-spacing:1px;
+  background:rgba(34,197,94,0.1);
+  color:var(--green);
+  border:1px solid rgba(34,197,94,0.2);
+  width:100%;
+  justify-content:center;
+}
+
+.empty-state{
+  text-align:center;
+  padding:3rem;
+  color:var(--muted);
+  font-family:'Cinzel',serif;
+  font-size:0.85rem;
+  letter-spacing:1px;
+}
+
+/* ─── SOCIAL PAGE ─── */
+#social-page{padding:80px 2rem 4rem;}
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+  max-width:800px;
+  margin:0 auto;
+}
+.social-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:2.5rem 2rem;
+  text-align:center;
+  transition:all 0.25s;
+  cursor:pointer;
+  text-decoration:none;
+  color:inherit;
+  display:block;
+}
+.social-card:hover{transform:translateY(-4px);}
+.social-card.discord:hover{border-color:#5865f2;box-shadow:0 8px 32px rgba(88,101,242,0.2);}
+.social-card.instagram:hover{border-color:#e1306c;box-shadow:0 8px 32px rgba(225,48,108,0.2);}
+.social-icon{font-size:3rem;margin-bottom:1rem;display:block;}
+.social-name{font-family:'Cinzel Decorative',serif;font-size:1.3rem;margin-bottom:0.5rem;}
+.social-card.discord .social-name{color:#5865f2;}
+.social-card.instagram .social-name{color:#e1306c;}
+.social-desc{font-size:0.9rem;color:var(--muted);margin-bottom:1.5rem;}
+.social-link-btn{
+  display:inline-block;
+  padding:10px 28px;
+  border-radius:4px;
+  font-family:'Cinzel',serif;
+  font-size:0.72rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:600;
+  transition:all 0.2s;
+}
+.discord .social-link-btn{background:rgba(88,101,242,0.15);color:#7b8df7;border:1px solid rgba(88,101,242,0.3);}
+.discord:hover .social-link-btn{background:rgba(88,101,242,0.3);}
+.instagram .social-link-btn{background:rgba(225,48,108,0.15);color:#f06292;border:1px solid rgba(225,48,108,0.3);}
+.instagram:hover .social-link-btn{background:rgba(225,48,108,0.3);}
+
+/* PLACEHOLDER notice */
+.link-placeholder{
+  font-size:0.75rem;
+  color:var(--amber);
+  font-family:'Cinzel',serif;
+  letter-spacing:1px;
+  opacity:0.7;
+  margin-top:0.5rem;
+}
+
+/* ─── CHAT ─── */
+.chat-section{
+  max-width:700px;
+  margin:2rem auto 0;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+}
+.chat-header{
+  padding:1rem 1.5rem;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+}
+.chat-header-title{font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:2px;color:var(--amber);text-transform:uppercase;}
+.online-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+.chat-messages{
+  height:320px;
+  overflow-y:auto;
+  padding:1rem 1.5rem;
+  display:flex;
+  flex-direction:column;
+  gap:0.8rem;
+}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-track{background:transparent;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.chat-msg{display:flex;gap:0.8rem;align-items:flex-start;}
+.chat-avatar{
+  width:32px;height:32px;
+  border-radius:4px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;
+  flex-shrink:0;
+}
+.chat-meta{display:flex;align-items:baseline;gap:0.5rem;margin-bottom:2px;}
+.chat-username{font-family:'Cinzel',serif;font-size:0.75rem;font-weight:600;}
+.chat-time{font-size:0.65rem;color:var(--faint);}
+.chat-text{font-size:0.9rem;color:var(--muted);line-height:1.4;}
+.chat-input-row{
+  display:flex;gap:0.5rem;
+  padding:1rem 1.5rem;
+  border-top:1px solid var(--border);
+}
+.chat-input{
+  flex:1;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:4px;
+  font-family:'Crimson Pro',serif;
+  font-size:0.95rem;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.chat-input:focus{border-color:var(--amber);}
+.chat-input::placeholder{color:var(--faint);}
+.chat-send{
+  background:rgba(245,158,11,0.1);
+  border:1px solid rgba(245,158,11,0.3);
+  color:var(--amber);
+  padding:10px 20px;
+  border-radius:4px;
+  cursor:pointer;
+  font-family:'Cinzel',serif;
+  font-size:0.7rem;
+  letter-spacing:1px;
+  transition:all 0.2s;
+}
+.chat-send:hover{background:rgba(245,158,11,0.2);}
+
+/* ─── LOGIN MODAL ─── */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(4px);
+  z-index:2000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+.modal-overlay.show{display:flex;}
+.modal{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:2.5rem;
+  max-width:480px;
+  width:100%;
+  position:relative;
+  animation:fadeInUp 0.3s ease;
+}
+.modal::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--emerald),transparent);
+  border-radius:10px 10px 0 0;
+}
+.modal-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.4rem;
+  color:var(--text);
+  margin-bottom:0.3rem;
+}
+.modal-subtitle{font-size:0.9rem;color:var(--muted);margin-bottom:2rem;}
+.modal-close{
+  position:absolute;
+  top:1rem;right:1rem;
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-size:1.4rem;
+  cursor:pointer;
+  transition:color 0.2s;
+  line-height:1;
+}
+.modal-close:hover{color:var(--text);}
+.form-group{margin-bottom:1.2rem;}
+.form-label{
+  display:block;
+  font-family:'Cinzel',serif;
+  font-size:0.68rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.form-input{
+  width:100%;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:11px 14px;
+  border-radius:4px;
+  font-family:'Crimson Pro',serif;
+  font-size:1rem;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.form-input:focus{border-color:var(--emerald);}
+.form-input::placeholder{color:var(--faint);}
+.radio-group{display:flex;gap:1rem;}
+.radio-opt{
+  flex:1;
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-size:0.9rem;
+}
+.radio-opt.sel-java{border-color:#8b5cf6;background:rgba(139,92,246,0.08);color:#a78bfa;}
+.radio-opt.sel-bedrock{border-color:#3b82f6;background:rgba(59,130,246,0.08);color:#60a5fa;}
+.radio-opt:not(.sel-java):not(.sel-bedrock):hover{border-color:var(--muted);}
+.radio-dot{width:14px;height:14px;border:2px solid var(--faint);border-radius:50%;transition:all 0.2s;flex-shrink:0;}
+.radio-opt.sel-java .radio-dot,.radio-opt.sel-bedrock .radio-dot{border-color:currentColor;background:currentColor;}
+.form-submit{
+  width:100%;
+  background:linear-gradient(135deg,#059669,#10b981);
+  border:none;
+  color:white;
+  padding:13px;
+  border-radius:4px;
+  font-family:'Cinzel',serif;
+  font-size:0.8rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-weight:700;
+  transition:all 0.2s;
+  margin-top:0.5rem;
+}
+.form-submit:hover{box-shadow:0 6px 20px rgba(16,185,129,0.3);}
+
+/* Stand candidate modal */
+.stand-form .modal::before{background:linear-gradient(90deg,transparent,var(--amber),transparent);}
+
+/* Profile modal */
+.emoji-picker{display:flex;flex-wrap:wrap;gap:8px;margin:0.5rem 0;}
+.emoji-opt{
+  width:36px;height:36px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.emoji-opt:hover,.emoji-opt.selected{border-color:var(--amber);background:rgba(245,158,11,0.1);}
+
+/* user pill in nav */
+.user-pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(16,185,129,0.08);
+  border:1px solid rgba(16,185,129,0.25);
+  border-radius:4px;
+  padding:5px 12px;
+  font-family:'Cinzel',serif;
+  font-size:0.68rem;
+  letter-spacing:1px;
+  color:var(--emerald);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.user-pill:hover{background:rgba(16,185,129,0.15);}
+.user-pill-avatar{font-size:1rem;}
+
+/* notifications */
+.toast{
+  position:fixed;
+  bottom:2rem;
+  right:2rem;
+  z-index:3000;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:1rem 1.5rem;
+  font-family:'Cinzel',serif;
+  font-size:0.75rem;
+  letter-spacing:1px;
+  color:var(--text);
+  transform:translateY(100px);
+  opacity:0;
+  transition:all 0.3s;
+  display:flex;align-items:center;gap:0.7rem;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.success{border-color:rgba(34,197,94,0.4);color:var(--green);}
+.toast.error{border-color:rgba(239,68,68,0.4);color:var(--red);}
+.toast.info{border-color:rgba(245,158,11,0.4);color:var(--amber);}
+
+/* section label */
+.section-label{
+  font-family:'Cinzel',serif;
+  font-size:0.7rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:1rem;
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* loading spinner */
+.loading{display:flex;align-items:center;justify-content:center;padding:2rem;gap:0.5rem;color:var(--muted);font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:2px;}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:all 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>✦ </span>CRAFT<span style="color:var(--text)">HAVEN</span><span> SMP</span></div>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-btn active" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('server')">Server</button>
+    <button class="nav-btn" onclick="showPage('voting')">Election</button>
+    <button class="nav-btn" onclick="showPage('social')">Community</button>
+    <button class="nav-btn login-btn" id="loginNavBtn" onclick="openLogin()">⚔ Login</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<section class="page active" id="home-page">
+  <div id="hero">
+    <div class="hero-badge"><span class="badge-dot"></span> Server Online · Survival SMP</div>
+    <h1 class="hero-title"><span class="craft">CRAFT</span><span class="haven">HAVEN</span></h1>
+    <div class="hero-sub">Survival · Community · Legend</div>
+    <p class="hero-desc">A democratic survival world where you build, craft, govern, and thrive. Weekly events, elected leaders, and a community for every crafter — Java & Bedrock welcome.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('server')">⛏ Join the Server</button>
+      <button class="btn-secondary" onclick="showPage('voting')">🗳 Vote in Election</button>
+    </div>
+    <div class="stats-bar">
+      <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Plots</span></div>
+      <div class="stat"><span class="stat-num">7<span style="font-size:1.2rem">d</span></span><span class="stat-label">Events</span></div>
+      <div class="stat"><span class="stat-num">3<span style="font-size:1.2rem">wk</span></span><span class="stat-label">Elections</span></div>
+      <div class="stat"><span class="stat-num">ALL</span><span class="stat-label">Welcome</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVER PAGE -->
+<section class="page" id="server-page">
+  <div class="page-header reveal">
+    <h2>Join the Realm</h2>
+    <p>Copy the server IP and connect — Java or Bedrock, both are welcome in CraftHaven.</p>
+  </div>
+
+  <div class="ip-card reveal">
+    <div class="ip-label">Server Address</div>
+    <div class="ip-value" id="ipDisplay">brithis_adolf.aternos.me</div>
+    <button class="copy-btn" id="copyBtn" onclick="copyIP()">📋 Copy IP</button>
+    <div class="version-badges">
+      <span class="vbadge java">☕ Java Edition</span>
+      <span class="vbadge bedrock">📱 Bedrock Edition</span>
+    </div>
+  </div>
+
+  <div class="divider" style="margin:2rem auto;">Rules of the Realm</div>
+
+  <div class="rules-wrapper reveal">
+    <button class="rules-trigger" id="rulesTrigger" onclick="toggleRules()">
+      <span>📜 &nbsp; Server Rules & Guidelines</span>
+      <span class="arrow">▾</span>
+    </button>
+    <div class="rules-dropdown" id="rulesDropdown">
+      <ul class="rules-list">
+        <li><span class="rule-num">01</span><span><strong style="color:var(--text)">No Swearing or Hate Speech</strong> — Keep chat clean and respectful. This is a space for everyone.</span></li>
+        <li><span class="rule-num">02</span><span><strong style="color:var(--text)">No Hacks or Cheats</strong> — Any hacked client, X-ray, or exploit will result in an immediate ban.</span></li>
+        <li><span class="rule-num">03</span><span><strong style="color:var(--text)">No Unfair Advantages</strong> — Duplication glitches, exploiting bugs, or abusing mechanics is forbidden.</span></li>
+        <li><span class="rule-num">04</span><span><strong style="color:var(--text)">Respect All Players</strong> — No griefing, stealing, or destroying other players' builds without permission.</span></li>
+        <li><span class="rule-num">05</span><span><strong style="color:var(--text)">Plot System</strong> — Every player gets a plot for their home. You may build cities, towns, or farms on your land.</span></li>
+        <li><span class="rule-num">06</span><span><strong style="color:var(--text)">Democratic Elections</strong> — A Chief/Leader is elected every 3 weeks. All players may vote or stand as a candidate.</span></li>
+        <li><span class="rule-num">07</span><span><strong style="color:var(--text)">All Genders Welcome</strong> — CraftHaven is an inclusive server. Discrimination of any kind is not tolerated.</span></li>
+        <li><span class="rule-num">08</span><span><strong style="color:var(--text)">Weekly Events</strong> — Participate in weekly community events. They're fun, fair, and open to all.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VOTING PAGE -->
+<section class="page" id="voting-page">
+  <div class="page-header reveal">
+    <h2>The Election</h2>
+    <p>Vote for your Chief or stand as a candidate. Elections reset every 3 weeks. Candidates open for 5 days.</p>
+  </div>
+
+  <div class="election-countdown reveal" style="max-width:700px;margin:0 auto 2rem;">
+    <div>
+      <div class="countdown-label">🗓 Next Election In</div>
+      <div class="countdown-timer" id="electionTimer">Loading...</div>
+      <div class="countdown-sub">Candidate window: 5 days before vote</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="countdown-label" style="margin-bottom:0.5rem;">Stand for Chief</div>
+      <button class="stand-btn" id="standBtn" onclick="openStandModal()">⚔ Nominate Yourself</button>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;" id="standNote">Login required to stand</div>
+    </div>
+  </div>
+
+  <div style="max-width:900px;margin:0 auto;" class="reveal">
+    <div class="section-label">Candidates &amp; Votes</div>
+    <div class="candidates-grid" id="candidatesGrid">
+      <div class="empty-state" style="grid-column:1/-1;">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">🏛</div>
+        No candidates yet. Be the first to stand for Chief!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL / COMMUNITY PAGE -->
+<section class="page" id="social-page">
+  <div class="page-header reveal">
+    <h2>Community Hub</h2>
+    <p>Connect with CraftHaven players on Discord and Instagram. Links coming soon.</p>
+  </div>
+
+  <div class="social-grid reveal">
+    <div class="social-card discord" onclick="openSocialLink('discord')">
+      <span class="social-icon">💬</span>
+      <div class="social-name">Discord</div>
+      <div class="social-desc">Join the official CraftHaven Discord — strategy, events, announcements, and general chat.</div>
+      <div class="social-link-btn">Join Server</div>
+      <div class="link-placeholder">Link coming soon — owner will update</div>
+    </div>
+    <div class="social-card instagram" onclick="openSocialLink('instagram')">
+      <span class="social-icon">📸</span>
+      <div class="social-name">Instagram</div>
+      <div class="social-desc">Follow CraftHaven on Instagram for build showcases, event highlights, and community moments.</div>
+      <div class="social-link-btn">Follow Us</div>
+      <div class="link-placeholder">Link coming soon — owner will update</div>
+    </div>
+  </div>
+
+  <div class="divider" style="max-width:700px;margin:2.5rem auto 1.5rem;">Public Chat</div>
+
+  <div class="chat-section reveal">
+    <div class="chat-header">
+      <span class="online-dot"></span>
+      <span class="chat-header-title">CraftHaven Public Chat</span>
+      <span style="margin-left:auto;font-size:0.72rem;color:var(--muted);font-family:'Cinzel',serif;" id="chatCount">0 online</span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <div class="chat-meta">
+            <span class="chat-username" style="color:var(--amber)">CraftBot</span>
+            <span class="chat-time">Just now</span>
+          </div>
+          <div class="chat-text">Welcome to CraftHaven! Log in and say hello. ⛏</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Say something... (login to chat)" maxlength="200" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <div class="modal-title">Join the Realm</div>
+    <div class="modal-subtitle">Enter your details to unlock voting, chat, and candidacy.</div>
+    <div class="form-group">
+      <label class="form-label">Minecraft Username</label>
+      <input type="text" class="form-input" id="mcUsername" placeholder="YourUsername123" maxlength="30">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Edition</label>
+      <div class="radio-group">
+        <div class="radio-opt" id="optJava" onclick="selectEdition('java')">
+          <div class="radio-dot" id="dotJava"></div> ☕ Java
+        </div>
+        <div class="radio-opt" id="optBedrock" onclick="selectEdition('bedrock')">
+          <div class="radio-dot" id="dotBedrock"></div> 📱 Bedrock
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Discord or Instagram Username</label>
+      <input type="text" class="form-input" id="socialUsername" placeholder="@yourusername" maxlength="50">
+    </div>
+    <button class="form-submit" onclick="doLogin()">Enter CraftHaven</button>
+  </div>
+</div>
+
+<!-- STAND CANDIDATE MODAL -->
+<div class="modal-overlay" id="standModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeStandModal()">✕</button>
+    <div class="modal-title">Stand for Chief</div>
+    <div class="modal-subtitle">Tell the community why you should lead CraftHaven SMP.</div>
+    <div class="form-group">
+      <label class="form-label">Your Campaign Slogan</label>
+      <input type="text" class="form-input" id="sloganInput" placeholder="e.g. Building a fairer CraftHaven!" maxlength="80">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your Avatar Emoji</label>
+      <div class="emoji-picker" id="emojiPicker"></div>
+    </div>
+    <button class="form-submit" style="background:linear-gradient(135deg,#d97706,#f59e0b);color:#0a0a0f;" onclick="doStand()">⚔ Declare Candidacy</button>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProfileModal()">✕</button>
+    <div class="modal-title">Update Profile</div>
+    <div class="modal-subtitle">Customize your CraftHaven identity.</div>
+    <div class="form-group">
+      <label class="form-label">Profile Emoji / Logo</label>
+      <div class="emoji-picker" id="profileEmojiPicker"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Display Name</label>
+      <input type="text" class="form-input" id="displayNameInput" placeholder="How you appear in chat" maxlength="30">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Profile Color</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="color-swatch" data-color="#f59e0b" style="width:28px;height:28px;border-radius:4px;background:#f59e0b;cursor:pointer;border:2px solid transparent;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-color="#10b981" style="width:28px;height:28px;border-radius:4px;background:#10b981;cursor:pointer;border:2px solid transparent;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-color="#3b82f6" style="width:28px;height:28px;border-radius:4px;background:#3b82f6;cursor:pointer;border:2px solid transparent;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-color="#8b5cf6" style="width:28px;height:28px;border-radius:4px;background:#8b5cf6;cursor:pointer;border:2px solid transparent;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-color="#ef4444" style="width:28px;height:28px;border-radius:4px;background:#ef4444;cursor:pointer;border:2px solid transparent;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-color="#e1306c" style="width:28px;height:28px;border-radius:4px;background:#e1306c;cursor:pointer;border:2px solid transparent;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-color="#e8e4d9" style="width:28px;height:28px;border-radius:4px;background:#e8e4d9;cursor:pointer;border:2px solid transparent;" onclick="selectColor(this)"></div>
+      </div>
+    </div>
+    <button class="form-submit" onclick="saveProfile()">Save Profile</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ───
+let currentPage = 'home';
+let currentUser = null; // {mcUsername, edition, social, emoji, displayName, color, votedFor}
+const AVATARS = ['⚔','🛡','🏹','🔮','🧙','👑','🦅','🐉','🌿','🏰','⚡','🌙','☀','🔱','🎯','🗡','🦁','🐺'];
+const EMOJIS = ['⚔','🛡','🏹','🔮','🧙','👑','🦅','🐉','🌿','🏰','⚡','🌙','☀','🔱','🎯','🗡','🦁','🐺','🌊','🔥','❄','💎','🎪','🏔'];
+
+// ─── VOTING DATA (localStorage for persistence) ───
+function getCandidates(){
+  const raw = localStorage.getItem('ch_candidates');
+  if(!raw) return [];
+  return JSON.parse(raw);
+}
+function saveCandidates(list){
+  localStorage.setItem('ch_candidates', JSON.stringify(list));
+}
+
+// ─── ELECTION TIMER ───
+function getElectionEnd(){
+  let end = localStorage.getItem('ch_election_end');
+  if(!end){
+    const d = new Date();
+    d.setDate(d.getDate() + 21);
+    end = d.toISOString();
+    localStorage.setItem('ch_election_end', end);
+  }
+  return new Date(end);
+}
+function updateTimer(){
+  const end = getElectionEnd();
+  const now = new Date();
+  const diff = end - now;
+  if(diff <= 0){
+    // reset election
+    localStorage.removeItem('ch_election_end');
+    localStorage.removeItem('ch_candidates');
+    document.getElementById('electionTimer').textContent = 'Election Reset!';
+    renderCandidates();
+    return;
+  }
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hrs = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const mins = Math.floor((diff%(1000*60*60))/(1000*60));
+  const secs = Math.floor((diff%(1000*60))/1000);
+  document.getElementById('electionTimer').textContent =
+    `${days}d ${String(hrs).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m ${String(secs).padStart(2,'0')}s`;
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+
+// ─── PAGE NAV ───
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn:not(.login-btn)').forEach(b=>b.classList.remove('active'));
+  document.getElementById(page+'-page').classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn:not(.login-btn)');
+  const idx = ['home','server','voting','social'].indexOf(page);
+  if(idx>=0) btns[idx].classList.add('active');
+  currentPage = page;
+  if(page==='voting') renderCandidates();
+  setTimeout(revealElements, 50);
+}
+
+// ─── SCROLL REVEAL ───
+function revealElements(){
+  document.querySelectorAll('.reveal').forEach(el=>{
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 50) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', revealElements);
+setTimeout(revealElements, 100);
+
+// ─── RULES TOGGLE ───
+function toggleRules(){
+  const trigger = document.getElementById('rulesTrigger');
+  const dropdown = document.getElementById('rulesDropdown');
+  trigger.classList.toggle('open');
+  dropdown.classList.toggle('open');
+}
+
+// ─── COPY IP ───
+function copyIP(){
+  navigator.clipboard.writeText('brithis_adolf.aternos.me').then(()=>{
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    showToast('IP copied to clipboard!', 'success');
+    setTimeout(()=>{btn.textContent='📋 Copy IP';btn.classList.remove('copied');}, 2000);
+  });
+}
+
+// ─── LOGIN ───
+let selectedEdition = null;
+function openLogin(){
+  if(currentUser){openProfileModal();return;}
+  document.getElementById('loginModal').classList.add('show');
+}
+function closeLogin(){document.getElementById('loginModal').classList.remove('show');}
+function selectEdition(ed){
+  selectedEdition = ed;
+  document.getElementById('optJava').classList.remove('sel-java');
+  document.getElementById('optBedrock').classList.remove('sel-bedrock');
+  document.getElementById('optJava').classList.toggle('sel-java', ed==='java');
+  document.getElementById('optBedrock').classList.toggle('sel-bedrock', ed==='bedrock');
+}
+function doLogin(){
+  const mc = document.getElementById('mcUsername').value.trim();
+  const social = document.getElementById('socialUsername').value.trim();
+  if(!mc){showToast('Enter your Minecraft username', 'error');return;}
+  if(!selectedEdition){showToast('Select Java or Bedrock', 'error');return;}
+  if(!social){showToast('Enter your Discord or Instagram', 'error');return;}
+  currentUser = {
+    mcUsername: mc,
+    edition: selectedEdition,
+    social: social,
+    emoji: '⚔',
+    displayName: mc,
+    color: '#f59e0b',
+    votedFor: null
+  };
+  updateNavForUser();
+  closeLogin();
+  showToast(`Welcome, ${mc}! You're in. ⛏`, 'success');
+  if(currentPage==='voting') renderCandidates();
+}
+function updateNavForUser(){
+  const loginBtn = document.getElementById('loginNavBtn');
+  if(currentUser){
+    loginBtn.outerHTML = `<div class="user-pill" id="loginNavBtn" onclick="openProfileModal()" title="Update Profile">
+      <span class="user-pill-avatar">${currentUser.emoji}</span>
+      <span style="color:${currentUser.color}">${currentUser.displayName}</span>
+    </div>`;
+  }
+}
+
+// ─── PROFILE ───
+let selectedProfileEmoji = '⚔';
+let selectedProfileColor = '#f59e0b';
+function openProfileModal(){
+  if(!currentUser) return;
+  selectedProfileEmoji = currentUser.emoji;
+  selectedProfileColor = currentUser.color;
+  document.getElementById('displayNameInput').value = currentUser.displayName;
+  buildEmojiPicker('profileEmojiPicker', 'selectedProfileEmoji');
+  document.querySelectorAll('.color-swatch').forEach(s=>{
+    s.style.border = s.dataset.color===selectedProfileColor ? '2px solid white' : '2px solid transparent';
+  });
+  document.getElementById('profileModal').classList.add('show');
+}
+function closeProfileModal(){document.getElementById('profileModal').classList.remove('show');}
+function selectColor(el){
+  selectedProfileColor = el.dataset.color;
+  document.querySelectorAll('.color-swatch').forEach(s=>{
+    s.style.border = s===el ? '2px solid white' : '2px solid transparent';
+  });
+}
+function saveProfile(){
+  if(!currentUser) return;
+  currentUser.emoji = selectedProfileEmoji;
+  currentUser.color = selectedProfileColor;
+  const name = document.getElementById('displayNameInput').value.trim() || currentUser.mcUsername;
+  currentUser.displayName = name;
+  closeProfileModal();
+  updateNavForUser();
+  showToast('Profile updated!', 'success');
+}
+
+// ─── EMOJI PICKERS ───
+function buildEmojiPicker(containerId, varName){
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  EMOJIS.forEach(e=>{
+    const div = document.createElement('div');
+    div.className = 'emoji-opt' + (e===window[varName]?' selected':'');
+    div.textContent = e;
+    div.onclick = ()=>{
+      window[varName] = e;
+      c.querySelectorAll('.emoji-opt').forEach(x=>x.classList.remove('selected'));
+      div.classList.add('selected');
+    };
+    c.appendChild(div);
+  });
+}
+// Build stand emoji picker on page load
+let selectedStandEmoji = '⚔';
+buildEmojiPicker('emojiPicker', 'selectedStandEmoji');
+// Wait for DOM
+window.addEventListener('load', ()=>{
+  buildEmojiPicker('emojiPicker', 'selectedStandEmoji');
+  buildEmojiPicker('profileEmojiPicker', 'selectedProfileEmoji');
+});
+
+// ─── STAND AS CANDIDATE ───
+function openStandModal(){
+  if(!currentUser){showToast('Login first to stand as candidate!', 'error');openLogin();return;}
+  const candidates = getCandidates();
+  if(candidates.find(c=>c.mcUsername===currentUser.mcUsername)){
+    showToast("You're already a candidate!", 'info');return;
+  }
+  selectedStandEmoji = currentUser.emoji;
+  buildEmojiPicker('emojiPicker', 'selectedStandEmoji');
+  document.getElementById('standModal').classList.add('show');
+}
+function closeStandModal(){document.getElementById('standModal').classList.remove('show');}
+function doStand(){
+  if(!currentUser) return;
+  const slogan = document.getElementById('sloganInput').value.trim();
+  if(!slogan){showToast('Add your campaign slogan!', 'error');return;}
+  const candidates = getCandidates();
+  if(candidates.find(c=>c.mcUsername===currentUser.mcUsername)){
+    showToast("You're already a candidate!", 'info');closeStandModal();return;
+  }
+  candidates.push({
+    mcUsername: currentUser.mcUsername,
+    displayName: currentUser.displayName,
+    emoji: selectedStandEmoji,
+    color: currentUser.color,
+    slogan: slogan,
+    votes: 0,
+    edition: currentUser.edition
+  });
+  saveCandidates(candidates);
+  closeStandModal();
+  showToast(`${currentUser.displayName} is now a candidate! ⚔`, 'success');
+  renderCandidates();
+}
+
+// ─── VOTING ───
+function vote(mcUsername){
+  if(!currentUser){showToast('Login to vote!', 'error');openLogin();return;}
+  if(currentUser.votedFor){showToast('You have already cast your vote!', 'info');return;}
+  const candidates = getCandidates();
+  const c = candidates.find(x=>x.mcUsername===mcUsername);
+  if(!c) return;
+  c.votes++;
+  currentUser.votedFor = mcUsername;
+  saveCandidates(candidates);
+  renderCandidates();
+  showToast(`Vote cast for ${c.displayName}! 🗳`, 'success');
+}
+
+// ─── RENDER CANDIDATES ───
+function renderCandidates(){
+  const grid = document.getElementById('candidatesGrid');
+  const candidates = getCandidates();
+  if(candidates.length===0){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+      <div style="font-size:2rem;margin-bottom:0.5rem;">🏛</div>
+      No candidates yet. Be the first to stand for Chief!
+    </div>`;
+    return;
+  }
+  const totalVotes = candidates.reduce((s,c)=>s+c.votes, 0);
+  const sorted = [...candidates].sort((a,b)=>b.votes-a.votes);
+  grid.innerHTML = sorted.map((c,i)=>{
+    const pct = totalVotes > 0 ? Math.round((c.votes/totalVotes)*100) : 0;
+    const isVoted = currentUser && currentUser.votedFor === c.mcUsername;
+    const canVote = currentUser && !currentUser.votedFor;
+    const isLeading = i===0 && c.votes>0;
+    return `<div class="candidate-card" style="${isLeading?'border-color:rgba(245,158,11,0.5);':''}">
+      ${isLeading?`<div style="position:absolute;top:0.8rem;right:0.8rem;font-size:0.65rem;font-family:'Cinzel',serif;letter-spacing:1px;color:var(--amber);border:1px solid rgba(245,158,11,0.3);padding:2px 8px;border-radius:2px;">LEADING</div>`:''}
+      <div class="cand-header">
+        <div class="cand-avatar">${c.emoji}</div>
+        <div class="cand-info">
+          <h4 style="color:${c.color}">${c.displayName}</h4>
+          <p>${c.mcUsername} · ${c.edition==='java'?'☕ Java':'📱 Bedrock'}</p>
+        </div>
+      </div>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;font-style:italic;">"${c.slogan}"</p>
+      <div class="vote-bar-wrap">
+        <div class="vote-bar-label">
+          <span>${c.votes} vote${c.votes!==1?'s':''}</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="vote-bar"><div class="vote-fill" style="width:${pct}%"></div></div>
+      </div>
+      ${isVoted
+        ? `<div class="voted-badge">✓ You voted for ${c.displayName}</div>`
+        : `<button class="vote-btn" ${!canVote?'disabled':''} onclick="vote('${c.mcUsername}')">
+            ${!currentUser?'Login to Vote':currentUser.votedFor?'Vote Cast':'🗳 Vote for '+c.displayName}
+          </button>`
+      }
+    </div>`;
+  }).join('');
+  // update stand note
+  const standNote = document.getElementById('standNote');
+  if(currentUser){
+    const candidates2 = getCandidates();
+    if(candidates2.find(c=>c.mcUsername===currentUser.mcUsername)){
+      standNote.textContent = "You're a candidate!";
+      standNote.style.color='var(--amber)';
+    } else {
+      standNote.textContent = 'Click to join the race';
+      standNote.style.color='var(--muted)';
+    }
+  }
+}
+
+// ─── CHAT (Pusher Real-Time) ───
+function escapeHtml(t){
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function appendChatMsg(m){
+  const box = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg';
+  div.style.animation = 'fadeInUp 0.3s ease';
+  div.innerHTML = `
+    <div class="chat-avatar">${m.emoji}</div>
+    <div>
+      <div class="chat-meta">
+        <span class="chat-username" style="color:${m.color}">${escapeHtml(m.name)}</span>
+        <span class="chat-time">${m.time}</span>
+      </div>
+      <div class="chat-text">${escapeHtml(m.text)}</div>
+    </div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+// Load Pusher JS
+const pusherScript = document.createElement('script');
+pusherScript.src = 'https://js.pusher.com/8.2.0/pusher.min.js';
+pusherScript.onload = () => {
+  Pusher.logToConsole = false;
+  const pusher = new Pusher('8b60c1db307c31444b39', { cluster: 'ap2' });
+  const channel = pusher.subscribe('crafthaven-chat');
+  channel.bind('new-message', data => {
+    appendChatMsg(data);
+  });
+  // Show welcome message
+  appendChatMsg({emoji:'🤖', name:'CraftBot', color:'var(--amber)', text:'Welcome to CraftHaven! Log in and say hello. ⛏', time:'Just now'});
+};
+document.head.appendChild(pusherScript);
+
+async function sendChat(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  if(!currentUser){showToast('Login to chat!', 'error');openLogin();return;}
+  const now = new Date();
+  const time = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  const msg = {
+    emoji: currentUser.emoji,
+    name: currentUser.displayName,
+    color: currentUser.color,
+    text: text,
+    time: time
+  };
+  input.value = '';
+  // Send via Pusher using their HTTP API through a free proxy-style fetch
+  // We use Pusher's REST API via a simple serverless endpoint
+  try {
+    await fetch(`https://api.pusherapp.com/apps/2161288/events`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name: 'new-message',
+        channel: 'crafthaven-chat',
+        data: JSON.stringify(msg)
+      })
+    });
+  } catch(e) {
+    // Fallback: show locally if API blocked (CORS)
+    appendChatMsg(msg);
+    showToast('Message sent locally — set up a backend for full real-time!', 'info');
+  }
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const ci = document.getElementById('chatInput');
+  if(ci) ci.addEventListener('keydown', e=>{if(e.key==='Enter')sendChat();});
+});
+
+// ─── SOCIAL LINKS ───
+function openSocialLink(type){
+  // Placeholders — update when owner provides links
+  const links = {
+    discord: '#', // Replace with actual Discord invite
+    instagram: '#' // Replace with actual Instagram URL
+  };
+  if(links[type]==='#'){
+    showToast('Link coming soon! Check back later.', 'info');
+    return;
+  }
+  window.open(links[type], '_blank');
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(msg, type='info'){
+  const t = document.getElementById('toast');
+  const icons = {success:'✓', error:'✗', info:'ℹ'};
+  t.textContent = (icons[type]||'') + ' ' + msg;
+  t.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ─── CLOSE MODALS ON OVERLAY CLICK ───
+document.getElementById('loginModal').addEventListener('click', function(e){if(e.target===this)closeLogin();});
+document.getElementById('standModal').addEventListener('click', function(e){if(e.target===this)closeStandModal();});
+document.getElementById('profileModal').addEventListener('click', function(e){if(e.target===this)closeProfileModal();});
+
+// ─── INIT ───
+renderCandidates();
+setTimeout(revealElements, 100);
+</script>
+</body>
+</html>
